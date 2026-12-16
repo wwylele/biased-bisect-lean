@@ -582,7 +582,7 @@ lemma δₖ_surjΔ (s t δ: ℝ) (mem: δ ∈ Δ s t) [PosReal s] [PosReal t]: �
   -- Split to induction step and base case
   by_cases nonEmpty: Set.Nonempty underThis
   · have nonEmpty': Finset.Nonempty underThis.toFinset := by
-      exact Set.Aesop.toFinset_nonempty_of_nonempty nonEmpty
+      exact Set.toFinset_nonempty.mpr nonEmpty
     rcases Finset.max_of_nonempty nonEmpty' with ⟨max, maxEq⟩
     have maxmem': max ∈ underThis := Set.mem_toFinset.mp (Finset.mem_of_max maxEq)
     have maxmem: max ∈ Δ s t := by
@@ -1831,7 +1831,7 @@ lemma wₖ_is_nₖ (s t: ℝ) (k: ℕ) [PosReal s] [PosReal t]: ∃k', wₖ s t 
         unfold Δceiled
         exact ⟨δ0 s t, ge0⟩
       have nonEmpty: Set.Nonempty (Δceiled s t (δₖ s t K - t)) := Set.nonempty_of_mem zeroIn
-      have nonEmpty': Finset.Nonempty (Δceiled s t (δₖ s t K - t)).toFinset := Set.Aesop.toFinset_nonempty_of_nonempty nonEmpty
+      have nonEmpty': Finset.Nonempty (Δceiled s t (δₖ s t K - t)).toFinset := Set.toFinset_nonempty.mpr nonEmpty
       rcases Finset.max_of_nonempty nonEmpty' with ⟨max: ℝ, maxEq⟩
       have mem: max ∈ (Δceiled s t (δₖ s t K - t)).toFinset := Finset.mem_of_max maxEq
       have mem': max ∈ (Δceiled s t (δₖ s t K - t)) := Set.mem_toFinset.mp mem
@@ -2088,7 +2088,7 @@ lemma kₙ_exist (s t n: ℝ) (np: n ≥ 1) [PosReal s] [PosReal t]:
 ∃k, kₙ s t n = some k := by
   unfold kₙ
   apply Finset.max_of_nonempty
-  apply Set.Aesop.toFinset_nonempty_of_nonempty
+  apply Set.toFinset_nonempty.mpr
   use 0
   unfold kceiled
   simp only [Set.mem_ofPred_eq]

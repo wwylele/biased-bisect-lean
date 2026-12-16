@@ -3,6 +3,7 @@ module
 public import BiasedBisect.Inv
 public import BiasedBisect.Multigeometric
 public import Mathlib.Algebra.Group.NatPowAssoc
+public import Mathlib.Analysis.Analytic.Uniqueness
 public import Mathlib.Analysis.Complex.Arg
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.Data.PNat.Prime
@@ -1781,7 +1782,7 @@ Filter.Tendsto (fun n ↦ (wₗᵢ s t n: ℝ) / n) Filter.atTop (nhds limit) :=
     have keq': (kₙ' n).choose = k := by
       obtain k' := (kₙ' n).choose_spec
       apply WithBot.coe_eq_coe.mp
-      rw [WithBot.some_eq_coe] at k'
+      rw [WithBot.optionSome_eq_some] at k'
       rw [← k', (max_eq_left n1: max n 1 = n), keq]
       rfl
     rw [keq']

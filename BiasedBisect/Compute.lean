@@ -1,14 +1,9 @@
 module
 
 public import BiasedBisect.Integer
+public import Batteries.Data.Vector.Lemmas
 
 @[expose] public section
-
-theorem Vector.get_eq_getElem (v : Vector α n) (i : Fin n) : v.get i = v[(i: ℕ)] := rfl
-
-theorem Vector.get_replicate (a : α) (i : Fin n): (Vector.replicate n a).get i = a := by
-  rw [Vector.get_eq_getElem]
-  rw [Vector.getElem_replicate]
 
 instance (s t: ℕ+): NeZero (max s t: ℕ) := {
   out := by simp
@@ -601,16 +596,18 @@ def bbComputer.next {s t: ℕ+} (input: bbComputer s t): (bbComputer s t) × (bb
 lemma bbComputer.next_succ {s t: ℕ+} (input: bbComputer s t):
 input.next.1.next.2.n = input.next.2.n + 1 := by
   rw [bbComputer.next]
+  dsimp only
   split
   all_goals
-  · simp only
-    rw [bbComputer.next]
+  · unfold bbComputer.next
+    dsimp only
     split
     all_goals rfl
 
 lemma bbComputer.next_init (s t: ℕ+):
 (bbComputer.init s t).next.2.n = 1 := by
   rw [bbComputer.next]
+  dsimp only
   split
   all_goals rfl
 

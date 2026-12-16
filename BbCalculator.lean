@@ -1,7 +1,7 @@
 module
 
 public import BiasedBisect
-public import Batteries.Data.Rat.Float
+public import Batteries.Data.Float.Rat
 
 @[expose] public section
 

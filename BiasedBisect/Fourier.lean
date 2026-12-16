@@ -407,7 +407,7 @@ lemma φRegFourierIntegrantRightExchange (s t μ σ f: ℝ) (σBound: Real.log 2
     · apply Integrable.mono' cexpIntegrable'
       · apply Continuous.aestronglyMeasurable
         apply Continuous.mul (by fun_prop)
-        exact Continuous.comp' continuous_ofReal (Continuous.comp' (smStepContinuous μ) (by fun_prop))
+        exact ((smStepContinuous μ).comp' (by fun_prop)).ofReal
       · apply Filter.Eventually.of_forall
         intro x
         rw [norm_mul]
@@ -460,8 +460,7 @@ lemma φRegFourierIntegrantRightExchange (s t μ σ f: ℝ) (σBound: Real.log 2
           · refine Integrable.mono' (g := fun x ↦ Real.exp (-σ * x)) (exp_neg_integrableOn_Ioi _ σpos) ?_ ?_
             · apply Continuous.aestronglyMeasurable
               apply Continuous.mul (by fun_prop)
-              exact Continuous.comp' continuous_norm (
-                Continuous.comp' continuous_ofReal (Continuous.comp' (smStepContinuous μ) (by fun_prop)))
+              exact continuous_norm.comp' ((smStepContinuous μ).comp' (by fun_prop)).ofReal
             · apply Filter.Eventually.of_forall
               intro x
               simp only [neg_add_rev, mul_re, add_re, neg_re, ofReal_re, re_ofNat, im_ofNat,
@@ -659,7 +658,7 @@ lemma φReg_Fourier (s t μ σ: ℝ) (σBound: Real.log 2 / (s ⊓ t) < σ) [Pos
     rw [Complex.ofReal_add, mul_comm _ s, mul_comm _ t, Complex.ofReal_mul, Complex.ofReal_mul,
        mul_add, Complex.exp_add, ← mul_assoc _ (s:ℂ) _, ← mul_assoc _ (t:ℂ) _, ]
     simp only [ofReal_natCast]
-    rw [mul_comm _ (pq.1:ℂ), mul_comm _ (pq.2:ℂ), Complex.exp_nat_mul, Complex.exp_nat_mul]
+    rw [mul_comm _ (pq.1:ℂ), mul_comm _ (pq.2:ℂ), Complex.exp_natCast_mul, Complex.exp_natCast_mul]
     rw [← mul_div, ← mul_assoc, ← mul_assoc]
   rw [tsum_mul_right]
   rw [neg_pow_two]
@@ -692,7 +691,7 @@ lemma φReg_FourierInv (s t μ σ x: ℝ) (σBound: Real.log 2 / (s ⊓ t) < σ)
   · rw [φReg_Fourier _ _ _ _ σBound]
     unfold φRegFourierResult
     sorry
-  · apply ContinuousAt.comp continuous_ofReal.continuousAt
+  · apply ContinuousAt.ofReal
     apply φRegContinuousAt
     exact ne_of_gt xBound
 
